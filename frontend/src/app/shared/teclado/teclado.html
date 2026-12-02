@@ -1,0 +1,17 @@
+<div class="teclado" aria-label="Teclado">
+    @for (fila of filas; track $index) {
+        <div class="fila-teclado">
+            @for (letra of fila; track letra) {
+                <button
+                    type="button"
+                    [class]="claseTecla(letra)"
+                    [disabled]="deshabilitado()"
+                    [attr.aria-label]="etiquetaTecla(letra)"
+                    (click)="pulsar(letra)"
+                >
+                    {{ letra === 'BORRAR' ? '⌫' : letra }}
+                </button>
+            }
+        </div>
+    }
+</div>

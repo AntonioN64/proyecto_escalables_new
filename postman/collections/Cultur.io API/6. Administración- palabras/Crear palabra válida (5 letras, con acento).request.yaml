@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/palabras"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenAdmin}}
+body:
+  type: json
+  content: |-
+    {
+      "termino": "Grúas",
+      "definicion": "Máquinas para levantar y mover cargas pesadas.",
+      "dato": "Las primeras grúas las usaron los griegos.",
+      "categoria": "{{categoriaNuevaId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      pm.collectionVariables.set('palabraNuevaId', json.palabra._id);
+      pm.test('Se guarda sin acento y en mayúsculas', () => pm.expect(json.palabra.termino).to.eql('GRUAS'));
+    language: text/javascript
+order: 4000

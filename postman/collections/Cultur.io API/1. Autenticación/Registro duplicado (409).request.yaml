@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/registro"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "usuario1",
+      "email": "otro@prueba.test",
+      "password": "clave12345"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 409', () => pm.response.to.have.status(409));
+      pm.test('Error con formato { error: { codigo, mensaje } }', () => {
+          const json = pm.response.json();
+          pm.expect(json.error).to.have.property('codigo');
+          pm.expect(json.error).to.have.property('mensaje');
+      });
+    language: text/javascript
+order: 3000

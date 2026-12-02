@@ -1,0 +1,16 @@
+<div class="tablero" role="grid" aria-label="Tablero de intentos">
+    @for (fila of filas(); track $index; let f = $index) {
+        <div class="fila" role="row" [class.sacudir]="f === filaConError()">
+            @for (letra of fila.letras; track $index; let i = $index) {
+                <div
+                    role="gridcell"
+                    [class]="claseCasilla(fila, i)"
+                    [style.transition-delay.ms]="fila.resultado ? i * 120 : 0"
+                    [attr.aria-label]="etiqueta(fila, i)"
+                >
+                    {{ letra }}
+                </div>
+            }
+        </div>
+    }
+</div>

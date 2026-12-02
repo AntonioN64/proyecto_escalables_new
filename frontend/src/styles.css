@@ -1,0 +1,265 @@
+:root {
+    --papel: #ede9f2;
+    --papel2: #f7f5fa;
+    --tinta: #241b3a;
+    --anil: #43308f;
+    --linea: #d6cee4;
+    --mut: #6e6484;
+    --verde: #2f8f5b;
+    --naranja: #e08a1e;
+    --gris: #a9a2b6;
+    --rojo: #b3261e;
+
+    --fuente-titulo: 'Archivo Black', Impact, sans-serif;
+    --fuente-texto: 'Bitter', Georgia, serif;
+    --radio: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulo);
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+}
+
+h1 {
+    font-size: 1.6rem;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+h3 {
+    font-size: 1.05rem;
+}
+
+a {
+    color: var(--anil);
+}
+
+:focus-visible {
+    outline: 3px solid var(--anil);
+    outline-offset: 2px;
+}
+
+.pagina {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.pagina-angosta {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.tarjeta {
+    background: var(--papel2);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.texto-mut {
+    color: var(--mut);
+}
+
+.centrado {
+    text-align: center;
+}
+
+.boton {
+    display: inline-block;
+    border: 1px solid var(--anil);
+    background: var(--anil);
+    color: #fff;
+    font-family: var(--fuente-texto);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radio);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.boton:hover {
+    filter: brightness(1.1);
+}
+
+.boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.boton-secundario {
+    background: transparent;
+    color: var(--anil);
+}
+
+.boton-peligro {
+    background: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.boton-chico {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.875rem;
+}
+
+.boton-bloque {
+    display: block;
+    width: 100%;
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea,
+.control {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: #fff;
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+}
+
+.campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.campo input.invalido,
+.campo select.invalido,
+.campo textarea.invalido {
+    border-color: var(--rojo);
+}
+
+.error-campo {
+    color: var(--rojo);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.ayuda {
+    color: var(--mut);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--papel2);
+}
+
+.tabla th,
+.tabla td {
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1px solid var(--linea);
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla th {
+    font-size: 0.85rem;
+    color: var(--mut);
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--linea);
+    color: var(--tinta);
+}
+
+.etiqueta-verde {
+    background: var(--verde);
+    color: #fff;
+}
+
+.etiqueta-naranja {
+    background: var(--naranja);
+    color: #fff;
+}
+
+.etiqueta-gris {
+    background: var(--gris);
+    color: #fff;
+}
+
+.fila-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filtros .control {
+    flex: 1;
+    min-width: 160px;
+    width: auto;
+}
+
+.cargando {
+    text-align: center;
+    color: var(--mut);
+    padding: 2rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

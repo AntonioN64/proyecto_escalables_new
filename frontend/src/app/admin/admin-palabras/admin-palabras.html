@@ -1,0 +1,94 @@
+<section class="tarjeta">
+    <form class="filtros" (ngSubmit)="cargar(1)">
+        <input class="control" name="q" placeholder="Buscar palabra" aria-label="Buscar palabra" [(ngModel)]="q" />
+        <select class="control" name="categoria" aria-label="Filtrar por categoría" [(ngModel)]="filtroCategoria" (change)="cargar(1)">
+            <option value="">Todas las categorías</option>
+            @for (c of categorias(); track c._id) {
+                <option [value]="c._id">{{ c.nombre }}</option>
+            }
+        </select>
+        <button type="submit" class="boton boton-secundario">Buscar</button>
+        <button type="button" class="boton" (click)="nueva()">Nueva palabra</button>
+    </form>
+</section>
+
+@if (formularioAbierto()) {
+    <section class="tarjeta">
+        <h2>{{ editandoId() ? 'Editar palabra' : 'Nueva palabra' }}</h2>
+        <form (ngSubmit)="guardar()" novalidate>
+            <div class="campo">
+                <label for="termino">Palabra (5 letras)</label>
+                <input id="termino" name="termino" maxlength="10" [(ngModel)]="form.termino" />
+            </div>
+            <div class="campo">
+                <label for="cat">Categoría</label>
+                <select id="cat" name="cat" [(ngModel)]="form.categoria">
+                    <option value="">Elige una categoría</option>
+                    @for (c of categorias(); track c._id) {
+                        <option [value]="c._id">{{ c.nombre }}</option>
+                    }
+                </select>
+            </div>
+            <div class="campo">
+                <label for="definicion">Definición</label>
+                <textarea id="definicion" name="definicion" maxlength="300" [(ngModel)]="form.definicion"></textarea>
+            </div>
+            <div class="campo">
+                <label for="dato">Dato curioso</label>
+                <textarea id="dato" name="dato" maxlength="300" [(ngModel)]="form.dato"></textarea>
+            </div>
+            <div class="campo">
+                <label><input type="checkbox" name="activa" [(ngModel)]="form.activa" /> Activa (se puede usar en retos)</label>
+            </div>
+            @if (errorForm()) {
+                <p class="error-campo" role="alert">{{ errorForm() }}</p>
+            }
+            <div class="fila-botones">
+                <button type="submit" class="boton" [disabled]="guardando()">Guardar</button>
+                <button type="button" class="boton boton-secundario" (click)="cerrarFormulario()">Cancelar</button>
+            </div>
+        </form>
+    </section>
+}
+
+@if (cargando()) {
+    <p class="cargando">Cargando…</p>
+} @else {
+    <p class="texto-mut">{{ total() }} palabras</p>
+    <div class="tabla-contenedor">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Palabra</th>
+                    <th>Categoría</th>
+                    <th>Usada</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (p of palabras(); track p._id) {
+                    <tr>
+                        <td><strong>{{ p.termino }}</strong></td>
+                        <td>{{ p.categoria?.nombre }}</td>
+                        <td>{{ p.vecesUsada }}</td>
+                        <td>
+                            <span class="etiqueta" [class.etiqueta-verde]="p.activa">{{ p.activa ? 'Activa' : 'Inactiva' }}</span>
+                        </td>
+                        <td>
+                            <div class="fila-botones">
+                                <button type="button" class="boton boton-secundario boton-chico" (click)="editar(p)">Editar</button>
+                                <button type="button" class="boton boton-peligro boton-chico" (click)="eliminar(p)">Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="5" class="texto-mut">No hay palabras con esos filtros.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <app-paginacion [pagina]="pagina()" [paginas]="paginas()" (cambiar)="cargar($event)" />
+}

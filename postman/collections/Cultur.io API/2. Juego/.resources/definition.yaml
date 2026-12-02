@@ -1,0 +1,3 @@
+$kind: collection
+description: El intento con sesión no se incluye para no gastar la partida del día del usuario de prueba.
+order: 2000

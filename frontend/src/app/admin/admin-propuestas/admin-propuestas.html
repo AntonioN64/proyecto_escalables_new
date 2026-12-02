@@ -1,0 +1,61 @@
+<div class="fila-botones filtros-estado">
+    @for (e of estados; track e.valor) {
+        <button
+            type="button"
+            class="boton boton-chico"
+            [class.boton-secundario]="estado() !== e.valor"
+            [attr.aria-pressed]="estado() === e.valor"
+            (click)="cambiarEstado(e.valor)"
+        >
+            {{ e.texto }}
+        </button>
+    }
+</div>
+
+@if (cargando()) {
+    <p class="cargando">Cargando…</p>
+} @else if (propuestas().length === 0) {
+    <div class="tarjeta centrado">
+        <p class="texto-mut">No hay propuestas aquí.</p>
+    </div>
+} @else {
+    @for (p of propuestas(); track p._id) {
+        <article class="tarjeta propuesta">
+            <div class="cabecera">
+                <h2>{{ p.termino }}</h2>
+                <span
+                    class="etiqueta"
+                    [class.etiqueta-verde]="p.estado === 'aprobada'"
+                    [class.etiqueta-gris]="p.estado === 'rechazada'"
+                    [class.etiqueta-naranja]="p.estado === 'pendiente'"
+                >
+                    {{ p.estado }}
+                </span>
+            </div>
+            <p class="texto-mut">
+                {{ p.categoria?.nombre }} · propuesta por {{ autor(p) }} el {{ p.createdAt | date: 'mediumDate' }}
+            </p>
+            <p><strong>Definición:</strong> {{ p.definicion }}</p>
+            @if (p.dato) {
+                <p><strong>Dato curioso:</strong> {{ p.dato }}</p>
+            }
+
+            @if (p.estado === 'pendiente') {
+                <div class="campo">
+                    <label [for]="'comentario-' + p._id">Comentario para el usuario (opcional)</label>
+                    <input [id]="'comentario-' + p._id" [name]="'comentario-' + p._id" maxlength="300" [(ngModel)]="comentarios[p._id]" />
+                </div>
+                <div class="fila-botones">
+                    <button type="button" class="boton" (click)="revisar(p, 'aprobada')">Aprobar</button>
+                    <button type="button" class="boton boton-secundario" (click)="revisar(p, 'rechazada')">Rechazar</button>
+                </div>
+            } @else {
+                @if (p.comentarioAdmin) {
+                    <p><strong>Comentario:</strong> {{ p.comentarioAdmin }}</p>
+                }
+                <button type="button" class="boton boton-peligro boton-chico" (click)="eliminar(p)">Eliminar</button>
+            }
+        </article>
+    }
+    <app-paginacion [pagina]="pagina()" [paginas]="paginas()" (cambiar)="cargar($event)" />
+}

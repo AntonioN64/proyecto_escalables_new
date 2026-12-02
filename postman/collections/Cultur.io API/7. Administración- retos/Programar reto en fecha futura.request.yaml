@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/retos"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenAdmin}}
+body:
+  type: json
+  content: |-
+    {
+      "fecha": "2027-01-15",
+      "palabra": "{{palabraNuevaId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('retoNuevoId', pm.response.json().reto._id);
+    language: text/javascript
+order: 2000

@@ -1,0 +1,13 @@
+<ul class="grafica" aria-label="Partidas ganadas por número de intentos">
+    @for (barra of barras(); track barra.intentos) {
+        <li class="renglon">
+            <span class="numero">{{ barra.intentos }}</span>
+            <div class="pista">
+                <div class="barra" [style.width.%]="barra.ancho" [class.vacia]="barra.cantidad === 0"></div>
+            </div>
+            <span class="cantidad" [attr.aria-label]="barra.cantidad + ' partidas ganadas en ' + barra.intentos + ' intentos'">
+                {{ barra.cantidad }}
+            </span>
+        </li>
+    }
+</ul>

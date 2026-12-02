@@ -1,0 +1,103 @@
+.fondo {
+    position: fixed;
+    inset: 0;
+    background: rgb(36 27 58 / 45%);
+    z-index: 50;
+}
+
+.ficha {
+    position: fixed;
+    z-index: 51;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 2rem);
+    max-width: 420px;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: var(--papel2);
+    border-radius: var(--radio);
+    padding: 1.25rem;
+    box-shadow: 0 10px 30px rgb(36 27 58 / 30%);
+    animation: aparecer 0.25s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+}
+
+.cerrar {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.6rem;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--mut);
+    cursor: pointer;
+}
+
+.resultado {
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+
+.entrada {
+    border: 1px solid var(--linea);
+    border-left: 6px solid var(--anil);
+    border-radius: 6px;
+    background: #fff;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.numero {
+    margin: 0;
+    color: var(--mut);
+    font-size: 0.85rem;
+}
+
+.termino {
+    font-size: 1.8rem;
+    letter-spacing: 0.08em;
+    margin: 0.2rem 0 0.4rem;
+}
+
+.definicion {
+    margin: 0.6rem 0 0.4rem;
+}
+
+.dato {
+    margin: 0;
+    color: var(--mut);
+}
+
+.puntos {
+    text-align: center;
+    font-family: var(--fuente-titulo);
+    font-size: 1.3rem;
+    color: var(--verde);
+    margin: 0 0 1rem;
+}
+
+.logros {
+    background: #fff;
+    border: 1px dashed var(--naranja);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.logros ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.invitado {
+    text-align: center;
+    margin: 0 0 1rem;
+}

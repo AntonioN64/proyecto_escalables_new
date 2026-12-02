@@ -1,0 +1,19 @@
+$kind: http-request
+description: Crea una cuenta nueva (con nombre distinto cada vez) y devuelve el token.
+url: "{{baseUrl}}/auth/registro"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "pm_{{$timestamp}}",
+      "email": "pm_{{$timestamp}}@prueba.test",
+      "password": "clave12345"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Responde 201', () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 1000

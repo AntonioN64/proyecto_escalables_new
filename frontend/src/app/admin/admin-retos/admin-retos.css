@@ -1,0 +1,130 @@
+.contenedor {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.cabecera-mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.cabecera-mes h2 {
+    margin: 0;
+    text-transform: capitalize;
+}
+
+.cuadricula {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.nombre-dia {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--mut);
+    font-weight: 700;
+}
+
+.dia {
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 4px 2px;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+    cursor: pointer;
+}
+
+.dia small {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.dia.programado {
+    background: var(--anil);
+    border-color: var(--anil);
+    color: #fff;
+}
+
+.dia.seleccionado {
+    outline: 3px solid var(--naranja);
+}
+
+.leyenda-cal {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    margin: 0.75rem 0 0;
+}
+
+.muestra {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--anil);
+}
+
+.separado {
+    margin-top: 1.25rem;
+}
+
+.buscador {
+    position: relative;
+}
+
+.sugerencias {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: #fff;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.sugerencias button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    border: none;
+    border-bottom: 1px solid var(--linea);
+    background: none;
+    font-family: var(--fuente-texto);
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sugerencias button:hover {
+    background: var(--papel);
+}
+
+@media (max-width: 760px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .dia small {
+        display: none;
+    }
+
+    .dia {
+        min-height: 40px;
+    }
+}

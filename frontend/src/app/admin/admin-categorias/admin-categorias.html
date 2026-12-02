@@ -1,0 +1,67 @@
+<section class="tarjeta">
+    <h2>{{ editandoId() ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+    <form (ngSubmit)="guardar()" novalidate>
+        <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" [(ngModel)]="form.nombre" (input)="sugerirClave()" />
+        </div>
+        <div class="campo">
+            <label for="clave">Clave</label>
+            <input id="clave" name="clave" [(ngModel)]="form.clave" />
+            <p class="ayuda">En minúsculas y con guiones, por ejemplo objetos-cotidianos.</p>
+        </div>
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <input id="descripcion" name="descripcion" maxlength="200" [(ngModel)]="form.descripcion" />
+        </div>
+        <div class="campo">
+            <label><input type="checkbox" name="activa" [(ngModel)]="form.activa" /> Activa</label>
+        </div>
+        @if (errorForm()) {
+            <p class="error-campo" role="alert">{{ errorForm() }}</p>
+        }
+        <div class="fila-botones">
+            <button type="submit" class="boton" [disabled]="guardando()">Guardar</button>
+            @if (editandoId()) {
+                <button type="button" class="boton boton-secundario" (click)="cancelar()">Cancelar</button>
+            }
+        </div>
+    </form>
+</section>
+
+@if (cargando()) {
+    <p class="cargando">Cargando…</p>
+} @else {
+    <div class="tabla-contenedor">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Clave</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (c of categorias(); track c._id) {
+                    <tr>
+                        <td>
+                            <strong>{{ c.nombre }}</strong>
+                            <div class="texto-mut">{{ c.descripcion }}</div>
+                        </td>
+                        <td>{{ c.clave }}</td>
+                        <td>
+                            <span class="etiqueta" [class.etiqueta-verde]="c.activa">{{ c.activa ? 'Activa' : 'Inactiva' }}</span>
+                        </td>
+                        <td>
+                            <div class="fila-botones">
+                                <button type="button" class="boton boton-secundario boton-chico" (click)="editar(c)">Editar</button>
+                                <button type="button" class="boton boton-peligro boton-chico" (click)="eliminar(c)">Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

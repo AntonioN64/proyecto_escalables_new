@@ -1,0 +1,22 @@
+$kind: collection
+description: |-
+  Pruebas de la API de Cultur.io. Correr en orden: primero "1. Autenticación" para guardar los tokens.
+  Antes de empezar, llena las variables adminEmail y adminPassword de la colección con los datos del .env.
+variables:
+  baseUrl: http://localhost:3000/api
+  usuarioEmail: usuario1@usuario1.com
+  usuarioPassword: usuario1
+  adminEmail: admin@culturio.test
+  adminPassword: ""
+  token: ""
+  tokenAdmin: ""
+  retoId: ""
+  retoArchivoId: ""
+  categoriaId: ""
+  categoriaNuevaId: ""
+  palabraNuevaId: ""
+  retoNuevoId: ""
+  logroNuevoId: ""
+  propuestaId: "000000000000000000000000"
+  usuarioId: ""
+  adminId: ""

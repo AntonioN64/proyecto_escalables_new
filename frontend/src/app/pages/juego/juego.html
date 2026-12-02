@@ -1,0 +1,63 @@
+<div class="juego">
+    @if (cargando()) {
+        <p class="cargando">Cargando el reto…</p>
+    } @else if (sinReto()) {
+        <div class="tarjeta centrado mensaje">
+            <h1>Todavía no hay reto para hoy</h1>
+            <p class="texto-mut">Vuelve más tarde para jugar la ficha del día.</p>
+            @if (auth.autenticado()) {
+                <a routerLink="/archivo" class="boton">Jugar retos anteriores</a>
+            }
+        </div>
+    } @else if (errorCarga()) {
+        <div class="tarjeta centrado mensaje">
+            <h1>No se pudo cargar el reto</h1>
+            <p class="texto-mut">{{ errorCarga() }}</p>
+            <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+        </div>
+    } @else if (reto(); as reto) {
+        <div class="info">
+            <div>
+                <span class="numero">Ficha n.º {{ reto.numero }}</span>
+                <span class="fecha">{{ reto.fecha | date: 'longDate' : 'UTC' }}</span>
+            </div>
+            @if (esArchivo) {
+                <a routerLink="/archivo" class="etiqueta">← Archivo</a>
+            } @else {
+                <span class="reloj" aria-label="Tiempo para el siguiente reto">
+                    Siguiente en <strong>{{ cuentaRegresiva() }}</strong>
+                </span>
+            }
+        </div>
+
+        <app-tablero [filas]="filas()" [filaConError]="filaConError()" />
+
+        @if (terminada()) {
+            <div class="terminada">
+                <button type="button" class="boton" (click)="mostrarFicha.set(true)">Ver ficha</button>
+            </div>
+        }
+
+        <div class="zona-teclado">
+            <app-teclado
+                [estados]="estadosTeclado()"
+                [deshabilitado]="terminada() || enviando()"
+                (tecla)="pulsar($event)"
+            />
+        </div>
+
+        @if (mostrarFicha() && ficha(); as ficha) {
+            <app-ficha-palabra
+                [ficha]="ficha"
+                [ganada]="ganada()"
+                [numIntentos]="intentos().length"
+                [numeroReto]="reto.numero"
+                [puntos]="auth.autenticado() ? puntos() : null"
+                [logros]="logrosNuevos()"
+                [esInvitado]="!auth.autenticado()"
+                [esArchivo]="esArchivo"
+                (cerrar)="mostrarFicha.set(false)"
+            />
+        }
+    }
+</div>

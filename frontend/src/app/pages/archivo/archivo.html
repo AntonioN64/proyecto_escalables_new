@@ -1,0 +1,30 @@
+<div class="pagina">
+    <h1>Archivo de fichas</h1>
+    <p class="texto-mut">Juega los retos anteriores. No suman puntos ni cambian tu racha.</p>
+
+    @if (cargando()) {
+        <p class="cargando">Cargando…</p>
+    } @else if (error()) {
+        <div class="tarjeta centrado">
+            <p>{{ error() }}</p>
+            <button type="button" class="boton" (click)="cargar(pagina())">Reintentar</button>
+        </div>
+    } @else if (retos().length === 0) {
+        <div class="tarjeta centrado">
+            <p class="texto-mut">Todavía no hay retos anteriores.</p>
+        </div>
+    } @else {
+        <ul class="fichas">
+            @for (reto of retos(); track reto._id) {
+                <li>
+                    <a class="ficha" [routerLink]="['/archivo', reto._id]" [class]="'ficha ' + reto.estado">
+                        <span class="numero">n.º {{ reto.numero }}</span>
+                        <span class="fecha">{{ reto.fecha | date: 'mediumDate' : 'UTC' }}</span>
+                        <span class="estado">{{ textos[reto.estado] }}</span>
+                    </a>
+                </li>
+            }
+        </ul>
+        <app-paginacion [pagina]="pagina()" [paginas]="paginas()" (cambiar)="cargar($event)" />
+    }
+</div>

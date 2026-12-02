@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/propuestas?estado=pendiente"
+method: GET
+headers:
+  Authorization: Bearer {{tokenAdmin}}
+queryParams:
+  estado: pendiente
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      if (json.propuestas.length) pm.collectionVariables.set('propuestaId', json.propuestas[0]._id);
+    language: text/javascript
+order: 6000

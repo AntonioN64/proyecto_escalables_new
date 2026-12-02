@@ -1,0 +1,51 @@
+<header class="encabezado">
+    <div class="encabezado-contenido">
+        <a routerLink="/" class="logo" aria-label="Cultur.io, ir al juego" (click)="cerrarMenu()">Cultur<span>.io</span></a>
+
+        <button
+            type="button"
+            class="boton-menu"
+            [attr.aria-expanded]="menuAbierto()"
+            aria-controls="menu-principal"
+            (click)="alternarMenu()"
+        >
+            {{ menuAbierto() ? 'Cerrar' : 'Menú' }}
+        </button>
+
+        <div id="menu-principal" class="menu" [class.abierto]="menuAbierto()">
+            <nav class="secciones" aria-label="Menú principal">
+                <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()">Jugar</a>
+                <a routerLink="/ranking" routerLinkActive="activo" (click)="cerrarMenu()">Ranking</a>
+                @if (auth.autenticado()) {
+                    <a routerLink="/archivo" routerLinkActive="activo" (click)="cerrarMenu()">Archivo</a>
+                    <a routerLink="/proponer" routerLinkActive="activo" (click)="cerrarMenu()">Proponer</a>
+                    <a routerLink="/perfil" routerLinkActive="activo" (click)="cerrarMenu()">Perfil</a>
+                    @if (auth.esAdmin()) {
+                        <a routerLink="/admin" routerLinkActive="activo" (click)="cerrarMenu()">Admin</a>
+                    }
+                }
+            </nav>
+
+            <div class="cuenta">
+                @if (auth.autenticado()) {
+                    <a routerLink="/cuenta" class="boton boton-secundario" (click)="cerrarMenu()">{{ auth.usuario()?.username }}</a>
+                    <button type="button" class="boton" (click)="salir()">Salir</button>
+                } @else {
+                    <a routerLink="/login" class="boton boton-secundario" (click)="cerrarMenu()">Iniciar sesión</a>
+                    <a routerLink="/registro" class="boton" (click)="cerrarMenu()">Crear cuenta</a>
+                }
+            </div>
+        </div>
+    </div>
+</header>
+
+@if (avisos.aviso(); as aviso) {
+    <div [class]="'aviso aviso-' + aviso.tipo" role="status" aria-live="polite">
+        <span>{{ aviso.texto }}</span>
+        <button type="button" class="aviso-cerrar" aria-label="Cerrar aviso" (click)="avisos.cerrar()">×</button>
+    </div>
+}
+
+<main>
+    <router-outlet />
+</main>

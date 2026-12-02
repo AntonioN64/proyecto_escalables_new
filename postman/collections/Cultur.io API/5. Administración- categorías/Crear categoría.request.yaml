@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/categorias"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenAdmin}}
+body:
+  type: json
+  content: |-
+    {
+      "clave": "postman-{{$timestamp}}",
+      "nombre": "Postman {{$timestamp}}",
+      "descripcion": "Creada desde Postman"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('categoriaNuevaId', pm.response.json().categoria._id);
+    language: text/javascript
+order: 2000

@@ -1,0 +1,20 @@
+{
+  "name": "culturio-backend",
+  "version": "1.0.0",
+  "description": "API de Cultur.io (Express + MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "dev": "node --env-file=.env --watch server.js",
+    "seed": "node --env-file=.env src/seeds/seed.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1"
+  }
+}

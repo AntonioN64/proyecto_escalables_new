@@ -1,0 +1,86 @@
+<div class="pagina-angosta">
+    <h1>Mi cuenta</h1>
+
+    <section class="tarjeta">
+        <h2>Datos</h2>
+        <form (ngSubmit)="guardar()" novalidate>
+            <div class="campo">
+                <label for="username">Nombre de usuario</label>
+                <input id="username" name="username" autocomplete="username" [(ngModel)]="username" />
+            </div>
+
+            <div class="campo">
+                <label for="email">Correo</label>
+                <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="email" />
+            </div>
+
+            <div class="campo">
+                <label for="passwordNueva">Contraseña nueva</label>
+                <input
+                    id="passwordNueva"
+                    name="passwordNueva"
+                    type="password"
+                    autocomplete="new-password"
+                    [(ngModel)]="passwordNueva"
+                />
+                <p class="ayuda">Déjala vacía si no quieres cambiarla.</p>
+            </div>
+
+            @if (pidePasswordActual()) {
+                <div class="campo">
+                    <label for="passwordActual">Contraseña actual</label>
+                    <input
+                        id="passwordActual"
+                        name="passwordActual"
+                        type="password"
+                        autocomplete="current-password"
+                        [(ngModel)]="passwordActual"
+                    />
+                </div>
+            }
+
+            @if (errorDatos()) {
+                <p class="error-campo" role="alert">{{ errorDatos() }}</p>
+            }
+
+            <button type="submit" class="boton" [disabled]="guardando()">
+                {{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
+            </button>
+        </form>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Eliminar cuenta</h2>
+        <p class="texto-mut">Se borran tu historial, tu racha, tus puntos y tus propuestas. No se puede deshacer.</p>
+
+        @if (!confirmarBorrado()) {
+            <button type="button" class="boton boton-peligro" (click)="confirmarBorrado.set(true)">
+                Quiero eliminar mi cuenta
+            </button>
+        } @else {
+            <form (ngSubmit)="eliminar()" novalidate>
+                <div class="campo">
+                    <label for="passwordBorrado">Escribe tu contraseña para confirmar</label>
+                    <input
+                        id="passwordBorrado"
+                        name="passwordBorrado"
+                        type="password"
+                        autocomplete="current-password"
+                        [(ngModel)]="passwordBorrado"
+                    />
+                </div>
+                @if (errorBorrado()) {
+                    <p class="error-campo" role="alert">{{ errorBorrado() }}</p>
+                }
+                <div class="fila-botones">
+                    <button type="submit" class="boton boton-peligro" [disabled]="borrando()">
+                        {{ borrando() ? 'Eliminando…' : 'Eliminar definitivamente' }}
+                    </button>
+                    <button type="button" class="boton boton-secundario" (click)="confirmarBorrado.set(false)">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        }
+    </section>
+</div>

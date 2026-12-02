@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/categorias"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenAdmin}}
+body:
+  type: json
+  content: |-
+    {
+      "clave": "Clave Con Espacios",
+      "nombre": "Mala"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 400', () => pm.response.to.have.status(400));
+      pm.test('Error con formato { error: { codigo, mensaje } }', () => {
+          const json = pm.response.json();
+          pm.expect(json.error).to.have.property('codigo');
+          pm.expect(json.error).to.have.property('mensaje');
+      });
+    language: text/javascript
+order: 3000

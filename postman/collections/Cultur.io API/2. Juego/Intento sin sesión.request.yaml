@@ -1,0 +1,21 @@
+$kind: http-request
+description: Sin sesión no se guarda nada. numeroIntento va de 1 a 6.
+url: "{{baseUrl}}/partidas/intento"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "retoId": "{{retoId}}",
+      "intento": "carta",
+      "numeroIntento": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      pm.test('Devuelve 5 colores', () => pm.expect(pm.response.json().resultado).to.have.lengthOf(5));
+    language: text/javascript
+order: 3000

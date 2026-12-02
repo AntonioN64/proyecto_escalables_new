@@ -1,0 +1,48 @@
+.juego {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0.5rem 0.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.25rem;
+    font-size: 0.9rem;
+}
+
+.numero {
+    font-family: var(--fuente-titulo);
+    margin-right: 0.5rem;
+}
+
+.fecha,
+.reloj {
+    color: var(--mut);
+}
+
+.reloj strong {
+    color: var(--tinta);
+    font-variant-numeric: tabular-nums;
+}
+
+.etiqueta {
+    text-decoration: none;
+}
+
+.terminada {
+    text-align: center;
+}
+
+.zona-teclado {
+    margin-top: auto;
+}
+
+.mensaje {
+    margin-top: 2rem;
+}

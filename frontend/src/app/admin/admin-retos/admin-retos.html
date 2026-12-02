@@ -1,0 +1,81 @@
+<div class="contenedor">
+    <section class="tarjeta calendario">
+        <div class="cabecera-mes">
+            <button type="button" class="boton boton-secundario boton-chico" aria-label="Mes anterior" (click)="cambiarMes(-1)">‹</button>
+            <h2>{{ tituloMes() | date: 'MMMM y' }}</h2>
+            <button type="button" class="boton boton-secundario boton-chico" aria-label="Mes siguiente" (click)="cambiarMes(1)">›</button>
+        </div>
+
+        <div class="cuadricula">
+            @for (nombre of nombresDias; track $index) {
+                <span class="nombre-dia">{{ nombre }}</span>
+            }
+            @for (dia of dias(); track $index) {
+                @if (dia) {
+                    <button
+                        type="button"
+                        class="dia"
+                        [class.programado]="dia.reto"
+                        [class.seleccionado]="dia.fecha === seleccionada()"
+                        [attr.aria-label]="dia.fecha + (dia.reto ? ', programado: ' + dia.reto.palabra.termino : ', libre')"
+                        (click)="seleccionar(dia)"
+                    >
+                        <span>{{ dia.dia }}</span>
+                        @if (dia.reto) {
+                            <small>{{ dia.reto.palabra.termino }}</small>
+                        }
+                    </button>
+                } @else {
+                    <span></span>
+                }
+            }
+        </div>
+        <p class="texto-mut leyenda-cal"><span class="muestra"></span> Día con reto programado</p>
+    </section>
+
+    <section class="tarjeta">
+        @if (!seleccionada()) {
+            <p class="texto-mut">Elige un día del calendario para programar o revisar su reto.</p>
+        } @else {
+            <h2>{{ seleccionada() + 'T00:00:00Z' | date: 'fullDate' : 'UTC' }}</h2>
+
+            @if (retoSeleccionado(); as reto) {
+                <p>
+                    Reto n.º {{ reto.numero }} con la palabra <strong>{{ reto.palabra.termino }}</strong>.
+                </p>
+                <button type="button" class="boton boton-peligro boton-chico" (click)="eliminar(reto)">Eliminar reto</button>
+                <h3 class="separado">Cambiar palabra</h3>
+            } @else {
+                <p class="texto-mut">Este día no tiene reto.</p>
+            }
+
+            <form (ngSubmit)="guardar()" novalidate autocomplete="off">
+                <div class="campo buscador">
+                    <label for="busqueda">Buscar palabra del banco</label>
+                    <input
+                        id="busqueda"
+                        name="busqueda"
+                        placeholder="Escribe las primeras letras"
+                        [(ngModel)]="busqueda"
+                        (input)="buscar()"
+                    />
+                    @if (sugerencias().length > 0) {
+                        <ul class="sugerencias" role="listbox">
+                            @for (p of sugerencias(); track p._id) {
+                                <li>
+                                    <button type="button" role="option" (click)="elegir(p)">
+                                        <strong>{{ p.termino }}</strong>
+                                        <span class="texto-mut">{{ p.categoria?.nombre }} · usada {{ p.vecesUsada }}</span>
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+                <button type="submit" class="boton" [disabled]="!palabraElegida() || guardando()">
+                    {{ retoSeleccionado() ? 'Cambiar palabra' : 'Programar reto' }}
+                </button>
+            </form>
+        }
+    </section>
+</div>

@@ -1,0 +1,103 @@
+<div class="pagina">
+    <h1>Hola, {{ auth.usuario()?.username }}</h1>
+
+    @if (cargando()) {
+        <p class="cargando">Cargando tus estadísticas…</p>
+    } @else if (error()) {
+        <div class="tarjeta centrado">
+            <p>{{ error() }}</p>
+            <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+        </div>
+    } @else if (estadisticas(); as e) {
+        <div class="resumen">
+            <div class="dato-resumen"><strong>{{ e.jugadas }}</strong><span>Jugadas</span></div>
+            <div class="dato-resumen"><strong>{{ e.porcentajeVictorias }}%</strong><span>Victorias</span></div>
+            <div class="dato-resumen"><strong>{{ e.rachaActual }}</strong><span>Racha actual</span></div>
+            <div class="dato-resumen"><strong>{{ e.rachaMaxima }}</strong><span>Mejor racha</span></div>
+            <div class="dato-resumen"><strong>{{ e.puntos }}</strong><span>Puntos</span></div>
+        </div>
+
+        <div class="columnas">
+            <section class="tarjeta">
+                <h2>Intentos para ganar</h2>
+                @if (e.ganadas > 0) {
+                    <app-grafica-intentos [reparto]="e.repartoIntentos" />
+                } @else {
+                    <p class="texto-mut">Aún no has ganado ninguna partida.</p>
+                }
+            </section>
+
+            <section class="tarjeta">
+                <h2>Aciertos por categoría</h2>
+                @if (e.aciertosPorCategoria.length > 0) {
+                    <ul class="lista-simple">
+                        @for (c of e.aciertosPorCategoria; track c.categoria) {
+                            <li><span>{{ c.categoria }}</span><strong>{{ c.ganadas }}</strong></li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="texto-mut">Gana partidas para ver tus categorías.</p>
+                }
+            </section>
+        </div>
+
+        <section class="tarjeta">
+            <h2>Logros</h2>
+            <ul class="logros">
+                @for (logro of todosLosLogros(); track logro._id) {
+                    <li class="logro" [class.conseguido]="tieneLogro(logro.clave)">
+                        <strong>{{ logro.nombre }}</strong>
+                        <span class="texto-mut">{{ logro.descripcion }}</span>
+                        <span class="etiqueta" [class.etiqueta-verde]="tieneLogro(logro.clave)">
+                            {{ tieneLogro(logro.clave) ? 'Conseguido' : 'Pendiente' }}
+                        </span>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="tarjeta">
+            <h2>Historial</h2>
+            @if (partidas().length === 0) {
+                <p class="texto-mut">Todavía no has jugado. <a routerLink="/">Juega el reto de hoy</a>.</p>
+            } @else {
+                <div class="tabla-contenedor">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Ficha</th>
+                                <th>Fecha</th>
+                                <th>Palabra</th>
+                                <th>Resultado</th>
+                                <th>Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (p of partidas(); track p._id) {
+                                <tr>
+                                    <td>n.º {{ p.reto?.numero }}</td>
+                                    <td>{{ p.reto?.fecha | date: 'mediumDate' : 'UTC' }}</td>
+                                    <td>{{ p.ficha?.termino ?? '—' }}</td>
+                                    <td>
+                                        @if (!p.terminada) {
+                                            <a [routerLink]="['/archivo', p.reto?._id]">Continuar</a>
+                                        } @else if (p.ganada) {
+                                            <span class="etiqueta etiqueta-verde">Ganada en {{ p.numIntentos }}</span>
+                                        } @else {
+                                            <span class="etiqueta etiqueta-gris">Perdida</span>
+                                        }
+                                        @if (p.esArchivo) {
+                                            <span class="etiqueta">Archivo</span>
+                                        }
+                                    </td>
+                                    <td>{{ p.puntos }}</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <app-paginacion [pagina]="pagina()" [paginas]="paginas()" (cambiar)="cargarPartidas($event)" />
+            }
+        </section>
+    }
+</div>

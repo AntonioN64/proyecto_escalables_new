@@ -1,0 +1,13 @@
+$kind: http-request
+description: Si responde 404 SIN_RETO, primero programa el reto de hoy desde el panel de administración.
+url: "{{baseUrl}}/retos/hoy"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      pm.collectionVariables.set('retoId', json.reto._id);
+      pm.test('Nunca incluye la palabra secreta', () => pm.expect(json.reto).to.not.have.property('palabra'));
+    language: text/javascript
+order: 1000

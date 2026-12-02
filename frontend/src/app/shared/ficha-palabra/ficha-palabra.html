@@ -1,0 +1,51 @@
+<div class="fondo" (click)="cerrar.emit()"></div>
+
+<section class="ficha" role="dialog" aria-modal="true" aria-labelledby="titulo-ficha">
+    <button type="button" class="cerrar" aria-label="Cerrar" (click)="cerrar.emit()">×</button>
+
+    <p class="resultado">
+        @if (ganada()) {
+            ¡Lo lograste en {{ numIntentos() }} {{ numIntentos() === 1 ? 'intento' : 'intentos' }}!
+        } @else {
+            Esta vez no fue. La palabra era:
+        }
+    </p>
+
+    <div class="entrada">
+        <p class="numero">Ficha n.º {{ numeroReto() }}</p>
+        <h2 id="titulo-ficha" class="termino">{{ ficha().termino }}</h2>
+        @if (ficha().categoria) {
+            <span class="etiqueta">{{ ficha().categoria?.nombre }}</span>
+        }
+        <p class="definicion">{{ ficha().definicion }}</p>
+        @if (ficha().dato) {
+            <p class="dato"><strong>Dato curioso:</strong> {{ ficha().dato }}</p>
+        }
+    </div>
+
+    @if (puntos() !== null && !esArchivo()) {
+        <p class="puntos">+{{ puntos() }} puntos</p>
+    }
+    @if (esArchivo()) {
+        <p class="texto-mut centrado">Las partidas del archivo no suman puntos ni racha.</p>
+    }
+
+    @if (logros().length > 0) {
+        <div class="logros">
+            <h3>Logros nuevos</h3>
+            <ul>
+                @for (logro of logros(); track logro.clave) {
+                    <li><strong>{{ logro.nombre }}</strong>: {{ logro.descripcion }}</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @if (esInvitado()) {
+        <p class="invitado">
+            <a routerLink="/registro">Crea una cuenta</a> para guardar tus partidas, tu racha y tus puntos.
+        </p>
+    }
+
+    <button type="button" class="boton boton-bloque" (click)="cerrar.emit()">Ver tablero</button>
+</section>

@@ -1,0 +1,57 @@
+<section class="tarjeta">
+    <form class="filtros" (ngSubmit)="cargar(1)">
+        <input class="control" name="q" placeholder="Buscar por usuario o correo" aria-label="Buscar usuario" [(ngModel)]="q" />
+        <button type="submit" class="boton boton-secundario">Buscar</button>
+    </form>
+</section>
+
+@if (cargando()) {
+    <p class="cargando">Cargando…</p>
+} @else {
+    <p class="texto-mut">{{ total() }} usuarios</p>
+    <div class="tabla-contenedor">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Puntos</th>
+                    <th>Alta</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (u of usuarios(); track u._id) {
+                    <tr>
+                        <td>
+                            <strong>{{ u.username }}</strong>
+                            <div class="texto-mut">{{ u.email }}</div>
+                        </td>
+                        <td>
+                            <span class="etiqueta" [class.etiqueta-naranja]="u.rol === 'admin'">{{ u.rol }}</span>
+                        </td>
+                        <td>{{ u.puntos }}</td>
+                        <td>{{ u.createdAt | date: 'mediumDate' }}</td>
+                        <td>
+                            @if (esYo(u)) {
+                                <span class="texto-mut">Tú</span>
+                            } @else {
+                                <div class="fila-botones">
+                                    <button type="button" class="boton boton-secundario boton-chico" (click)="cambiarRol(u)">
+                                        {{ u.rol === 'admin' ? 'Quitar admin' : 'Hacer admin' }}
+                                    </button>
+                                    <button type="button" class="boton boton-peligro boton-chico" (click)="eliminar(u)">Eliminar</button>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="5" class="texto-mut">No se encontraron usuarios.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <app-paginacion [pagina]="pagina()" [paginas]="paginas()" (cambiar)="cargar($event)" />
+}

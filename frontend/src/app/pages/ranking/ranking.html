@@ -1,0 +1,67 @@
+<div class="pagina">
+    <h1>Ranking</h1>
+
+    <div class="pestanas" role="tablist" aria-label="Periodo del ranking">
+        @for (p of periodos; track p.valor) {
+            <button
+                type="button"
+                role="tab"
+                class="pestana"
+                [class.activa]="periodo() === p.valor"
+                [attr.aria-selected]="periodo() === p.valor"
+                (click)="cambiarPeriodo(p.valor)"
+            >
+                {{ p.texto }}
+            </button>
+        }
+    </div>
+
+    @if (cargando()) {
+        <p class="cargando">Cargando…</p>
+    } @else if (error()) {
+        <div class="tarjeta centrado">
+            <p>{{ error() }}</p>
+            <button type="button" class="boton" (click)="cargar(pagina())">Reintentar</button>
+        </div>
+    } @else if (filas().length === 0) {
+        <div class="tarjeta centrado">
+            <p class="texto-mut">Todavía nadie ha sumado puntos en este periodo.</p>
+        </div>
+    } @else {
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jugador</th>
+                        <th>Puntos</th>
+                        @if (periodo() === 'global') {
+                            <th>Racha</th>
+                        } @else if (periodo() === 'dia') {
+                            <th>Intentos</th>
+                        } @else {
+                            <th>Ganadas</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (fila of filas(); track fila.username) {
+                        <tr [class.yo]="fila.username === auth.usuario()?.username">
+                            <td class="posicion">{{ fila.posicion }}</td>
+                            <td>{{ fila.username }}</td>
+                            <td><strong>{{ fila.puntos }}</strong></td>
+                            @if (periodo() === 'global') {
+                                <td>{{ fila.rachaActual }}</td>
+                            } @else if (periodo() === 'dia') {
+                                <td>{{ fila.intentos }} de 6</td>
+                            } @else {
+                                <td>{{ fila.ganadas }}</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <app-paginacion [pagina]="pagina()" [paginas]="paginas()" (cambiar)="cargar($event)" />
+    }
+</div>

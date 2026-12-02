@@ -1,0 +1,75 @@
+.tablero {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 6px;
+    width: min(100%, 300px);
+    margin: 0 auto;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.casilla {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.3rem, 6vw, 1.8rem);
+    background: var(--papel2);
+    border: 2px solid var(--linea);
+    border-radius: 6px;
+    color: var(--tinta);
+    transition:
+        background-color 0.3s,
+        border-color 0.3s,
+        color 0.3s;
+}
+
+.casilla.llena {
+    border-color: var(--mut);
+}
+
+.casilla.correcta {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: #fff;
+}
+
+.casilla.presente {
+    background: var(--naranja);
+    border-color: var(--naranja);
+    color: #fff;
+}
+
+.casilla.ausente {
+    background: var(--gris);
+    border-color: var(--gris);
+    color: #fff;
+}
+
+.sacudir {
+    animation: sacudir 0.4s;
+}
+
+@keyframes sacudir {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-6px);
+    }
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+@media (max-height: 700px) {
+    .tablero {
+        width: min(100%, 250px);
+    }
+}

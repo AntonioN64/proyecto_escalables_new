@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: f6537a39-2a4f-4dfa-81c3-49eb5c8aefe9
+
+cloudResources:
+  collections:
+    ../postman/collections/Cultur.io API: 9185f47e-a974-4193-b397-98df03721127
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

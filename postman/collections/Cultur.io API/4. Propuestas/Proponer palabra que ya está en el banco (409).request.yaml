@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/propuestas"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+      "termino": "nopal",
+      "definicion": "Prueba",
+      "categoria": "{{categoriaId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 409', () => pm.response.to.have.status(409));
+      pm.test('Error con formato { error: { codigo, mensaje } }', () => {
+          const json = pm.response.json();
+          pm.expect(json.error).to.have.property('codigo');
+          pm.expect(json.error).to.have.property('mensaje');
+      });
+    language: text/javascript
+order: 2000

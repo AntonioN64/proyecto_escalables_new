@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/categorias?activas=true"
+method: GET
+queryParams:
+  activas: "true"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      pm.collectionVariables.set('categoriaId', pm.response.json().categorias[0]._id);
+    language: text/javascript
+order: 1000

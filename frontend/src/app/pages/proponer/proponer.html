@@ -1,0 +1,106 @@
+<div class="pagina">
+    <h1>Proponer una palabra</h1>
+
+    <div class="columnas">
+        <section class="tarjeta">
+            <form (ngSubmit)="enviar()" novalidate>
+                <div class="campo">
+                    <label for="termino">Palabra (5 letras)</label>
+                    <input
+                        id="termino"
+                        name="termino"
+                        maxlength="10"
+                        autocomplete="off"
+                        [(ngModel)]="termino"
+                        [class.invalido]="intentoEnviar() && errorTermino()"
+                    />
+                    @if (intentoEnviar() && errorTermino()) {
+                        <p class="error-campo">{{ errorTermino() }}</p>
+                    }
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select
+                        id="categoria"
+                        name="categoria"
+                        [(ngModel)]="categoria"
+                        [class.invalido]="intentoEnviar() && errorCategoria()"
+                    >
+                        <option value="">Elige una categoría</option>
+                        @for (c of categorias(); track c._id) {
+                            <option [value]="c._id">{{ c.nombre }}</option>
+                        }
+                    </select>
+                    @if (intentoEnviar() && errorCategoria()) {
+                        <p class="error-campo">{{ errorCategoria() }}</p>
+                    }
+                </div>
+
+                <div class="campo">
+                    <label for="definicion">Definición</label>
+                    <textarea
+                        id="definicion"
+                        name="definicion"
+                        maxlength="300"
+                        [(ngModel)]="definicion"
+                        [class.invalido]="intentoEnviar() && errorDefinicion()"
+                    ></textarea>
+                    @if (intentoEnviar() && errorDefinicion()) {
+                        <p class="error-campo">{{ errorDefinicion() }}</p>
+                    }
+                </div>
+
+                <div class="campo">
+                    <label for="dato">Dato curioso (opcional)</label>
+                    <textarea id="dato" name="dato" maxlength="300" [(ngModel)]="dato"></textarea>
+                    @if (intentoEnviar() && errorDato()) {
+                        <p class="error-campo">{{ errorDato() }}</p>
+                    }
+                </div>
+
+                @if (error()) {
+                    <p class="error-campo" role="alert">{{ error() }}</p>
+                }
+
+                <button type="submit" class="boton boton-bloque" [disabled]="enviando()">
+                    {{ enviando() ? 'Enviando…' : 'Enviar propuesta' }}
+                </button>
+            </form>
+        </section>
+
+        <section class="tarjeta">
+            <h2>Mis propuestas</h2>
+            @if (propuestas().length === 0) {
+                <p class="texto-mut">Aún no has propuesto palabras.</p>
+            } @else {
+                <ul class="propuestas">
+                    @for (p of propuestas(); track p._id) {
+                        <li>
+                            <div class="encabezado-propuesta">
+                                <strong>{{ p.termino }}</strong>
+                                <span
+                                    class="etiqueta"
+                                    [class.etiqueta-verde]="p.estado === 'aprobada'"
+                                    [class.etiqueta-gris]="p.estado === 'rechazada'"
+                                    [class.etiqueta-naranja]="p.estado === 'pendiente'"
+                                >
+                                    {{ p.estado }}
+                                </span>
+                            </div>
+                            <p class="texto-mut">{{ p.categoria?.nombre }} · {{ p.createdAt | date: 'mediumDate' }}</p>
+                            @if (p.comentarioAdmin) {
+                                <p class="comentario">Admin: {{ p.comentarioAdmin }}</p>
+                            }
+                            @if (p.estado === 'pendiente') {
+                                <button type="button" class="boton boton-secundario boton-chico" (click)="cancelar(p)">
+                                    Cancelar
+                                </button>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </div>
+</div>

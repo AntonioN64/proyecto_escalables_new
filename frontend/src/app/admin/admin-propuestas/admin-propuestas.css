@@ -1,0 +1,23 @@
+.filtros-estado {
+    margin-bottom: 1rem;
+}
+
+.propuesta p {
+    margin: 0.3rem 0;
+}
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cabecera h2 {
+    margin: 0;
+    letter-spacing: 0.06em;
+}
+
+.propuesta .campo {
+    margin-top: 0.75rem;
+}

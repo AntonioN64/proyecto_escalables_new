@@ -1,0 +1,74 @@
+<section class="tarjeta">
+    <h2>{{ editandoId() ? 'Editar logro' : 'Nuevo logro' }}</h2>
+    <form (ngSubmit)="guardar()" novalidate>
+        <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" [(ngModel)]="form.nombre" />
+        </div>
+        <div class="campo">
+            <label for="clave">Clave</label>
+            <input id="clave" name="clave" [(ngModel)]="form.clave" />
+            <p class="ayuda">Identificador único, por ejemplo racha-7.</p>
+        </div>
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <input id="descripcion" name="descripcion" maxlength="200" [(ngModel)]="form.descripcion" />
+        </div>
+        <div class="campo">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo" [(ngModel)]="form.tipo">
+                @for (t of tipos; track t.valor) {
+                    <option [value]="t.valor">{{ t.texto }}</option>
+                }
+            </select>
+        </div>
+        <div class="campo">
+            <label for="meta">Meta (N)</label>
+            <input id="meta" name="meta" type="number" min="1" [(ngModel)]="form.meta" />
+        </div>
+        @if (errorForm()) {
+            <p class="error-campo" role="alert">{{ errorForm() }}</p>
+        }
+        <div class="fila-botones">
+            <button type="submit" class="boton" [disabled]="guardando()">Guardar</button>
+            @if (editandoId()) {
+                <button type="button" class="boton boton-secundario" (click)="cancelar()">Cancelar</button>
+            }
+        </div>
+    </form>
+</section>
+
+@if (cargando()) {
+    <p class="cargando">Cargando…</p>
+} @else {
+    <div class="tabla-contenedor">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Logro</th>
+                    <th>Tipo</th>
+                    <th>Meta</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (l of logros(); track l._id) {
+                    <tr>
+                        <td>
+                            <strong>{{ l.nombre }}</strong>
+                            <div class="texto-mut">{{ l.descripcion }}</div>
+                        </td>
+                        <td>{{ textoTipo(l.tipo) }}</td>
+                        <td>{{ l.meta }}</td>
+                        <td>
+                            <div class="fila-botones">
+                                <button type="button" class="boton boton-secundario boton-chico" (click)="editar(l)">Editar</button>
+                                <button type="button" class="boton boton-peligro boton-chico" (click)="eliminar(l)">Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

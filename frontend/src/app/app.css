@@ -1,0 +1,150 @@
+.encabezado {
+    background: var(--papel2);
+    border-bottom: 1px solid var(--linea);
+}
+
+.encabezado-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.6rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    justify-self: start;
+    font-family: var(--fuente-titulo);
+    font-size: 1.4rem;
+    color: var(--tinta);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--anil);
+}
+
+.boton-menu {
+    display: none;
+    border: 1px solid var(--linea);
+    background: transparent;
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+.menu {
+    display: contents;
+}
+
+.secciones {
+    justify-self: center;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.secciones a {
+    color: var(--mut);
+    text-decoration: none;
+}
+
+.secciones a:hover {
+    color: var(--tinta);
+}
+
+.secciones a.activo {
+    color: var(--anil);
+    font-weight: 600;
+}
+
+.cuenta {
+    justify-self: end;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.cuenta .boton {
+    font-weight: 400;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.9rem;
+}
+
+.cuenta .boton-secundario {
+    border-color: var(--linea);
+    color: var(--tinta);
+    background: #fff;
+}
+
+@media (max-width: 760px) {
+    .encabezado-contenido {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 0.6rem 1rem;
+    }
+
+    .boton-menu {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0.25rem 0 0.5rem;
+    }
+
+    .menu.abierto {
+        display: flex;
+    }
+
+    .secciones {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .cuenta {
+        justify-content: center;
+    }
+}
+
+.aviso {
+    position: fixed;
+    top: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: calc(100% - 2rem);
+    max-width: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radio);
+    color: #fff;
+    background: var(--tinta);
+    box-shadow: 0 4px 16px rgb(36 27 58 / 25%);
+}
+
+.aviso-error {
+    background: var(--rojo);
+}
+
+.aviso-exito {
+    background: var(--verde);
+}
+
+.aviso-cerrar {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}

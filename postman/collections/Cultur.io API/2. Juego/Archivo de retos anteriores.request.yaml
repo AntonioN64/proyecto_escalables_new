@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/retos/archivo?pagina=1"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+queryParams:
+  pagina: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      if (json.retos.length) pm.collectionVariables.set('retoArchivoId', json.retos[0]._id);
+    language: text/javascript
+order: 7000

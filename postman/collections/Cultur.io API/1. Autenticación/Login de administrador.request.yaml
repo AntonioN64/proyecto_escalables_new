@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{adminEmail}}",
+      "password": "{{adminPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      pm.collectionVariables.set('tokenAdmin', json.token);
+      pm.collectionVariables.set('adminId', json.usuario._id);
+      pm.test('Tiene rol admin', () => pm.expect(json.usuario.rol).to.eql('admin'));
+    language: text/javascript
+order: 5000
